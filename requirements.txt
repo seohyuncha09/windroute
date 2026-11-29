@@ -1,0 +1,10 @@
+streamlit>=1.40
+streamlit-folium>=0.25
+folium>=0.17
+xarray
+netCDF4
+numpy
+pandas
+scipy
+plotly
+huggingface_hub
