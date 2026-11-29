@@ -1,11 +1,10 @@
-"""ERA5 바람장 + 사용자 지정 항로 시각화 (교육용)
+"""비행기 항로
 
 설치:
     py -m pip install xarray netCDF4 numpy pandas scipy plotly huggingface_hub
 
 실행:
-    이 Python 파일만 있으면 됩니다. ERA5 파일은 Hugging Face에서 자동으로 내려받습니다.
-    출발지/도착지 위도·경도를 입력하면 항로를 다시 계산합니다.
+    위도·경도 입력
 """
 from pathlib import Path
 from huggingface_hub import hf_hub_download
@@ -42,7 +41,7 @@ DEFAULT_GOAL = (13.6900, 100.7501)   # 방콕 수완나품
 
 def ask_point(label, default):
     print(f"\n{label} 좌표를 입력하세요. 기본값: 위도 {default[0]}, 경도 {default[1]}")
-    raw = input("위도,경도 (그대로 기본값을 쓰려면 Enter): ").strip()
+    raw = input(기본값 Enter: ").strip()
     if not raw:
         return default
     try:
@@ -217,9 +216,7 @@ def main():
     fig.write_html(out,include_plotlyjs=True,full_html=True)
     pd.DataFrame(summary,columns=['기압면(hPa)','최적항로 거리(km)','예상 시간(h)']).to_csv(Path(__file__).with_name('interactive_route_summary.csv'),index=False,encoding='utf-8-sig')
     print('\n지도 저장:',out)
-    print('고도별 요약 저장: interactive_route_summary.csv')
-    print('HTML 파일을 브라우저로 열고 위쪽 300/250/200 hPa 버튼으로 고도를 바꿔 보세요.')
-    print('주의: 한 시각의 바람을 비행 내내 고정한 교육용 모델이며 실제 항공 운항에 사용할 수 없습니다.')
+    print('고도별저장: interactive_route_summary.csv')
     ds.close()
 
 if __name__=='__main__':
